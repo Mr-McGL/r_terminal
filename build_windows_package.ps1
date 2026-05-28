@@ -49,7 +49,7 @@ Write-Host ""
 Write-Host "Copying launcher..."
 
 Copy-Item `
-    (Join-Path $projectDir "run_r_console.bat") `
+    (Join-Path $projectDir "run_r_console.bat_") `
     (Join-Path $packageDir "run_r_console.bat") `
     -Force
 
