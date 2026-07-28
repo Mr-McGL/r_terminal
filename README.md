@@ -1,3 +1,6 @@
+**IMPORTANTE**: Este repositorio deberia dejarse, todo el codigo esta en 'r-utils'
+
+
 # R Terminal App
 
 Aplicación de terminal autocontenida que abre una consola interactiva de R.
