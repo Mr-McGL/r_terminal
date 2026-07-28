@@ -1,0 +1,16 @@
+name: r-terminal-app
+channels:
+  - conda-forge
+dependencies:
+  - r-base
+  - python  # Required by conda-unpack when the package is first launched.
+
+
+## Opciones
+## Opcion 1: Mínima (Predefinida)
+# - r-base
+## Opcion 2: Media - Paquetes típicos
+## MASS, Matrix, nlme, survival, boot, class, cluster, codetools, foreign, KernSmooth, lattice, mgcv, nnet, rpart y spatial.
+# - r-recommended
+## Opcion 3: Mucho más grande
+# - r-essentials

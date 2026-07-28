@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DEFAULT_ENV_DIR="$APP_DIR/env"
+ENV_DIR="${ENV_DIR:-$DEFAULT_ENV_DIR}"
+
+show_help() {
+  cat <<'EOF'
+Usage:
+  ./run_r_console.sh [ENV_DIR] [-- R_ARGS...]
+
+Examples:
+  ./run_r_console.sh
+  ./run_r_console.sh /opt/r-terminal/env
+  ./run_r_console.sh -- --vanilla --quiet
+EOF
+}
+
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  show_help
+  exit 0
+fi
+
+if [[ "${1:-}" != "" && "${1:-}" != "--" && -d "${1:-}" ]]; then
+  ENV_DIR="$1"
+  shift
+fi
+
+if [[ "${1:-}" == "--" ]]; then
+  shift
+fi
+
+if [[ ! -d "$ENV_DIR" ]]; then
+  echo "Environment directory not found: $ENV_DIR" >&2
+  exit 1
+fi
+
+R_BIN="$ENV_DIR/bin/R"
+if [[ ! -x "$R_BIN" ]]; then
+  echo "R executable not found: $R_BIN" >&2
+  exit 1
+fi
+
+export PATH="$ENV_DIR/bin:$PATH"
+export LD_LIBRARY_PATH="$ENV_DIR/lib:${LD_LIBRARY_PATH:-}"
+
+CONDA_UNPACK_BIN="$ENV_DIR/bin/conda-unpack"
+if [[ -x "$CONDA_UNPACK_BIN" ]]; then
+  "$CONDA_UNPACK_BIN"
+fi
+
+if [[ -d "$ENV_DIR/lib/R" ]]; then
+  export R_HOME="$ENV_DIR/lib/R"
+fi
+
+if [[ "$#" -eq 0 ]]; then
+  set -- --vanilla
+fi
+
+exec "$R_BIN" "$@"
